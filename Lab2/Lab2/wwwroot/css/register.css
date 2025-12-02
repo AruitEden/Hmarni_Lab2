@@ -53,7 +53,7 @@ html, body {
 
 /* 6. Стилізація кнопки "Зареєструватися" */
 .btn-register-submit {
-    background-color: #96C0B7; /* Зелений */
+    background-color: #a8325a; /* Зелений */
     border-color: #96C0B7;
     color: #ffffff;
     font-weight: bold;
