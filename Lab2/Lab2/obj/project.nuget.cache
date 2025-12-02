@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "9Jrk8iiEDNE=",
+  "dgSpecHash": "AeT+2sbRwbU=",
   "success": true,
-  "projectFilePath": "D:\\Study\\Kurs_4.1\\БПтД\\Lab2\\Lab2\\Lab2\\Lab2.csproj",
+  "projectFilePath": "D:\\Study\\Kurs_4.1\\Hmarni\\Lab 2\\GitHub\\Lab2\\Lab2\\Lab2.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\annal\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\annal\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
