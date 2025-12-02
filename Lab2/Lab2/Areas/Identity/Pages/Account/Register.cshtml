@@ -1,0 +1,155 @@
+﻿@page
+@using Lab2.Areas.Identity.ValidationRules
+@model RegisterModel
+@{
+    ViewData["Title"] = "Реєстрація";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lab2</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="~/css/register.css" />
+</head>
+
+<body class="register-body">
+
+    <div class="register-bg-card">
+
+        <div class="register-form-section">
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <h2>Реєстрація</h2>
+                <hr />
+
+                @if (!string.IsNullOrEmpty(Model.StatusMessage))
+                {
+                    var statusClass = Model.StatusMessage.StartsWith("Error") ? "danger" : "success";
+
+                    <div class="alert alert-@statusClass alert-dismissible fade show" role="alert" style="margin-top: 20px;">
+                        @Model.StatusMessage.Replace("Error: ", "")
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Name" class="form-control" autocomplete="name" aria-required="true" placeholder="Your Name" />
+                    <label asp-for="Input.Name">Ім'я'</label>
+                    <span asp-validation-for="Input.Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Email">Пошта</label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password">Пароль</label>
+                    <button type="button" class="toggle-password-button" aria-label="Показати/приховати пароль">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div id="password-rules" class="validation-rules mb-3">
+                    <div id="pass-length" class="rule-invalid">Мінімум 8 символів</div>
+                    <div id="pass-digit" class="rule-invalid">Хоча б одна цифра</div>
+                    <div id="pass-upper" class="rule-invalid">Хоча б одна велика літера</div>
+                    <div id="pass-lower" class="rule-invalid">Хоча б одна мала літера</div>
+                    <div id="pass-special" class="rule-invalid">Хоча б один спец. символ</div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.ConfirmPassword">Підтвердження паролю</label>
+                    <button type="button" class="toggle-password-button" aria-label="Показати/приховати пароль">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-register-submit">Зареєструватися</button>
+
+                <div class="login-link-section">
+                    <p>
+                        Вже маєте акаунт?
+                        <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Увійти</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+
+            const passwordInput = $("#Input_Password"); 
+
+            const lengthRule = $("#pass-length");
+            const digitRule = $("#pass-digit");
+            const upperRule = $("#pass-upper");
+            const lowerRule = $("#pass-lower");
+            const specialRule = $("#pass-special");
+
+            
+            const minLength = @PasswordRules.RequiredLength;
+          
+            const digitPattern = new RegExp(@Json.Serialize(PasswordRules.DigitPattern));
+            const upperPattern = new RegExp(@Json.Serialize(PasswordRules.UppercasePattern));
+            const lowerPattern = new RegExp(@Json.Serialize(PasswordRules.LowercasePattern));
+            const symbolPattern = new RegExp(@Json.Serialize(PasswordRules.SymbolPattern));
+
+            function validateRule(element, isValid) {
+                if (isValid) {
+                    element.removeClass("rule-invalid").addClass("rule-valid");
+                } else {
+                    element.removeClass("rule-valid").addClass("rule-invalid");
+                }
+            }
+
+            function validatePassword() {
+                const password = passwordInput.val();
+
+                validateRule(lengthRule, password.length >= minLength);
+                validateRule(digitRule, digitPattern.test(password));
+                validateRule(upperRule, upperPattern.test(password));
+                validateRule(lowerRule, lowerPattern.test(password));
+                validateRule(specialRule, symbolPattern.test(password));
+            }
+
+            passwordInput.on('input', validatePassword);
+
+            validatePassword();
+
+
+            $(".toggle-password-button").on('click', function(event) {
+                event.preventDefault();
+                const button = $(this);
+                const icon = button.find('i');
+                const input = button.siblings('input');
+
+                if (input.attr('type') === 'password') {
+                    input.attr('type', 'text');
+                    icon.removeClass('bi-eye').addClass('bi-eye-slash');
+                } else {
+                    input.attr('type', 'password');
+                    icon.removeClass('bi-eye-slash').addClass('bi-eye');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

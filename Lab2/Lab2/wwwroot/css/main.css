@@ -1,0 +1,269 @@
+﻿/* --- wwwroot/css/main-style.css --- */
+
+/* 1. ЗАГАЛЬНІ НАЛАШТУВАННЯ */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #f0f2f5;
+}
+
+/* 2. КОНТЕЙНЕР СТОРІНКИ (ДЛЯ АНІМАЦІЇ МЕНЮ) */
+.page-container {
+    position: relative;
+    min-height: 100%;
+    width: 100%;
+    background-color: #f0f2f5;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* 3. ВЕРХНІЙ ХЕДЕР (ЗЕЛЕНИЙ) */
+.main-header {
+    background-color: #88B0A4;
+    color: white;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 50px 1fr 50px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.header-title {
+    text-align: center;
+}
+
+    .header-title small {
+        font-size: 13px;
+        display: block;
+        opacity: 0.9;
+    }
+
+        .header-title small i {
+            font-size: 10px;
+        }
+
+    .header-title span {
+        font-size: 20px;
+        font-weight: bold;
+        display: block;
+    }
+
+/* 4. ТАБИ "ВИТРАТИ" / "ДОХОДИ" */
+.header-tabs {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+    .header-tabs a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 10px 20px;
+        text-transform: uppercase;
+    }
+
+        .header-tabs a.active {
+            color: #ffffff;
+            border-bottom: 3px solid #ffffff;
+        }
+
+/* 5. ОСНОВНИЙ КОНТЕНТ (З ДІАГРАМОЮ) */
+.content-area {
+    padding: 40px 20px; /* Збільшив відступ зверху */
+}
+
+/* ▼▼▼ ЗМІНИ ТУТ ▼▼▼ */
+.donut-chart-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 30px;
+    /* Збільшуємо розмір квадрата */
+    width: 450px;
+    height: 450px;
+    /* Центруємо горизонтально */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 6. КРУГЛА ДІАГРАМА */
+.donut-chart {
+    position: relative;
+    /* Збільшуємо розмір діаграми */
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background-color: #E0E0E0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chart-center-hole {
+    width: 75%;
+    height: 75%;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chart-inner-dashed {
+    width: 85%;
+    height: 85%;
+    border: 2px dashed #E0E0E0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Збільшуємо шрифт */
+.chart-value {
+    font-size: 64px; /* Збільшено з 56px */
+    font-weight: bold;
+    color: #555;
+}
+/* ▲▲▲ КІНЕЦЬ ЗМІН ▲▲▲ */
+
+/* 7. КНОПКА "+" (FAB) */
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #F7D147;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    color: #333;
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 58px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+    .fab:hover {
+        background-color: #e6c23e;
+        color: #333;
+    }
+
+/* 8. БІЧНЕ МЕНЮ ... (без змін) */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100%;
+    background-color: #88B0A4;
+    z-index: 1001;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* 9. СТАН "МЕНЮ ВІДКРИТО" */
+.menu-open .side-menu {
+    transform: translateX(0);
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+}
+
+.menu-open .page-container {
+    transform: translateX(280px);
+}
+
+/* 10. ЗАТЕМНЕННЯ ФОНУ */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.menu-open .menu-overlay {
+    display: block;
+    opacity: 1;
+}
+
+/* 11. ВМІСТ МЕНЮ */
+.user-info {
+    padding-top: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.user-name-link {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+    .user-name-link:hover {
+        color: #f0f0f0;
+    }
+
+.nav-links {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+    flex-grow: 1;
+}
+
+    .nav-links li a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 15px 0;
+    }
+
+        .nav-links li a:hover {
+            color: #F7D147;
+        }
+
+.btn-logout {
+    background-color: #F7D147;
+    border: none;
+    color: #333;
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+    .btn-logout:hover {
+        background-color: #e6c23e;
+    }

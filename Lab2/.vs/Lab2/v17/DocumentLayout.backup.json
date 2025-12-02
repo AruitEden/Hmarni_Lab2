@@ -1,0 +1,136 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\areas\\identity\\pages\\account\\accountinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\areas\\identity\\pages\\account\\accountinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|d:\\study\\kurs_4.1\\\u0431\u043F\u0442\u0434\\lab2\\lab2\\lab2\\areas\\identity\\pages\\account\\accountinfo.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F7EF203-92D9-4373-88E3-1797906BF778}|Lab2\\Lab2.csproj|solutionrelative:lab2\\areas\\identity\\pages\\account\\accountinfo.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Program.cs",
+              "RelativeDocumentMoniker": "Lab2\\Program.cs",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Program.cs",
+              "RelativeToolTip": "Lab2\\Program.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T20:07:37.055Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeToolTip": "Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T20:03:05.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Register.cshtml.cs",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeDocumentMoniker": "Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeToolTip": "Lab2\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAswNgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T19:59:19.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountInfo.cshtml",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml",
+              "RelativeDocumentMoniker": "Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml",
+              "RelativeToolTip": "Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAPUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T17:53:49.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccountInfo.cshtml.cs",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml.cs",
+              "RelativeDocumentMoniker": "Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml.cs",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml.cs",
+              "RelativeToolTip": "Lab2\\Areas\\Identity\\Pages\\Account\\AccountInfo.cshtml.cs",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAAwOAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T17:57:43.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-21T07:43:28.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ToolTip": "D:\\Study\\Kurs_4.1\\\u0411\u041F\u0442\u0414\\Lab2\\Lab2\\Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeToolTip": "Lab2\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T07:43:38.442Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

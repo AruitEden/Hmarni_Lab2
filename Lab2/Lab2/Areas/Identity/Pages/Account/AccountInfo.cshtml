@@ -1,0 +1,263 @@
+﻿@page
+@using Lab2.Areas.Identity.ValidationRules
+@model Lab2.Areas.Identity.Pages.Account.AccountInfoModel
+@{
+    ViewData["Title"] = "Налаштування акаунту";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/main.css" />
+
+    <style>
+        .form-floating {
+            position: relative;
+        }
+
+        .toggle-password-button {
+            background: none;
+            border: none;
+            padding: 0;
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 10;
+            color: #6c757d;
+        }
+
+            .toggle-password-button:focus {
+                outline: none;
+                color: #000;
+            }
+
+        .validation-rules {
+            font-size: 0.85em;
+            padding-left: 10px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+
+        .rule-invalid {
+            color: #dc3545;
+        }
+
+            .rule-invalid::before {
+                content: '❌ ';
+                margin-right: 5px;
+            }
+
+        .rule-valid {
+            color: #198754;
+        }
+
+            .rule-valid::before {
+                content: '✅ ';
+                margin-right: 5px;
+            }
+
+        .content-padding {
+            padding: 30px 0;
+        }
+
+        .btn-custom-green {
+            background-color: #88B0A4;
+            border-color: #88B0A4;
+            color: #ffffff;
+            transition: all 0.3s ease; 
+        }
+
+            .btn-custom-green:hover {
+                background-color: #6e8f84; 
+                border-color: #6e8f84;
+                color: #000000; 
+            }
+
+    </style>
+</head>
+<body>
+
+    <nav class="side-menu" id="sideMenu">
+        <div class="user-info">
+            <span class="user-name-link">
+                @Model.DisplayName
+            </span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="~/">Головна</a></li>
+            <li><a href="#">Рахунки</a></li>
+            <li><a href="#">Категорії</a></li>
+            <li><a href="#">Графіки</a></li>
+        </ul>
+
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Account/Login", new { area = "Identity" })" method="post">
+            <button type="submit" class="btn-logout">Вийти</button>
+        </form>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="page-container" id="pageContainer">
+
+        <header class="main-header">
+            <button class="icon-btn menu-btn" id="menuBtn"><i class="bi bi-list"></i></button>
+            <div class="header-title"><span>Налаштування</span></div>
+            <div style="width: 28px;"></div>
+        </header>
+
+        <main class="content-padding">
+            <div class="container">
+                <div class="row g-5">
+
+                    <div class="col-md-6">
+                        <h4>Профіль</h4>
+                        <hr />
+
+                        @if (!string.IsNullOrEmpty(Model.ProfileStatusMessage))
+                        {
+                            var pwStatusClass = Model.ProfileStatusMessage.StartsWith("Error") ? "danger" : "success";
+                            <div class="alert alert-@pwStatusClass" role="alert">
+                                @Model.ProfileStatusMessage.Replace("Error: ", "")
+                            </div>
+                        }
+
+                        <form id="profile-form" method="post" asp-page-handler="Profile">
+                            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="ProfileInput.UserName" class="form-control" placeholder="Ваше ім'я" />
+                                <label asp-for="ProfileInput.UserName">Ваше ім'я</label>
+                                <span asp-validation-for="ProfileInput.UserName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="ProfileInput.Email" class="form-control" placeholder="Email" />
+                                <label asp-for="ProfileInput.Email">Email</label>
+                                <span asp-validation-for="ProfileInput.Email" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="w-100 btn btn-lg btn-custom-green">Змінити профіль</button>
+                        </form>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h4>Змінити пароль</h4>
+                        <hr />
+
+                        @if (!string.IsNullOrEmpty(Model.PasswordStatusMessage))
+                        {
+                            var pwStatusClass = Model.PasswordStatusMessage.StartsWith("Error") ? "danger" : "success";
+                            <div class="alert alert-@pwStatusClass" role="alert">
+                                @Model.PasswordStatusMessage.Replace("Error: ", "")
+                            </div>
+                        }
+
+                        <form id="password-form" method="post" asp-page-handler="Password">
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="PasswordInput.OldPassword" class="form-control" autocomplete="current-password" placeholder="Старий пароль" />
+                                <label asp-for="PasswordInput.OldPassword">Старий пароль</label>
+                                <button type="button" class="toggle-password-button" aria-label="Показати пароль"><i class="bi bi-eye"></i></button>
+                                <span asp-validation-for="PasswordInput.OldPassword" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="PasswordInput.NewPassword" class="form-control" autocomplete="new-password" id="PasswordInput_NewPassword" placeholder="Новий пароль" />
+                                <label asp-for="PasswordInput.NewPassword">Новий пароль</label>
+                                <button type="button" class="toggle-password-button" aria-label="Показати пароль"><i class="bi bi-eye"></i></button>
+                                <span asp-validation-for="PasswordInput.NewPassword" class="text-danger"></span>
+                            </div>
+
+                            <div id="password-rules" class="validation-rules">
+                                <div id="pass-length" class="rule-invalid">Мінімум 6 символів</div>
+                                <div id="pass-digit" class="rule-invalid">Хоча б одна цифра</div>
+                                <div id="pass-upper" class="rule-invalid">Хоча б одна велика літера</div>
+                                <div id="pass-lower" class="rule-invalid">Хоча б одна мала літера</div>
+                                <div id="pass-special" class="rule-invalid">Хоча б один спец. символ</div>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="PasswordInput.ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Підтвердження" />
+                                <label asp-for="PasswordInput.ConfirmPassword">Підтвердження</label>
+                                <button type="button" class="toggle-password-button" aria-label="Показати пароль"><i class="bi bi-eye"></i></button>
+                                <span asp-validation-for="PasswordInput.ConfirmPassword" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="w-100 btn btn-lg btn-custom-green">Змінити пароль</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+
+            function openMenu() { $('body').addClass('menu-open'); }
+            function closeMenu() { $('body').removeClass('menu-open'); }
+            $('#menuBtn').on('click', function (e) { e.stopPropagation(); openMenu(); });
+            $('#menuOverlay').on('click', function () { closeMenu(); });
+            $('#pageContainer').on('click', function () { if ($('body').hasClass('menu-open')) closeMenu(); });
+
+            const passwordInput = $("#PasswordInput_NewPassword");
+            if (passwordInput.length) {
+                const lengthRule = $("#pass-length");
+                const digitRule = $("#pass-digit");
+                const upperRule = $("#pass-upper");
+                const lowerRule = $("#pass-lower");
+                const specialRule = $("#pass-special");
+
+                const minLength = @PasswordRules.RequiredLength;
+                const digitPattern = new RegExp(@Json.Serialize(PasswordRules.DigitPattern));
+                const upperPattern = new RegExp(@Json.Serialize(PasswordRules.UppercasePattern));
+                const lowerPattern = new RegExp(@Json.Serialize(PasswordRules.LowercasePattern));
+                const symbolPattern = new RegExp(@Json.Serialize(PasswordRules.SymbolPattern));
+
+                function validateRule(element, isValid) {
+                    if (isValid) element.removeClass("rule-invalid").addClass("rule-valid");
+                    else element.removeClass("rule-valid").addClass("rule-invalid");
+                }
+
+                function validatePassword() {
+                    const password = passwordInput.val();
+                    validateRule(lengthRule, password.length >= minLength);
+                    validateRule(digitRule, digitPattern.test(password));
+                    validateRule(upperRule, upperPattern.test(password));
+                    validateRule(lowerRule, lowerPattern.test(password));
+                    validateRule(specialRule, symbolPattern.test(password));
+                }
+                passwordInput.on('input', validatePassword);
+                validatePassword();
+            }
+
+            $(".toggle-password-button").on('click', function(event) {
+                event.preventDefault();
+                const button = $(this);
+                const icon = button.find('i');
+                const input = button.siblings('input');
+                if (input.attr('type') === 'password') {
+                    input.attr('type', 'text');
+                    icon.removeClass('bi-eye').addClass('bi-eye-slash');
+                } else {
+                    input.attr('type', 'password');
+                    icon.removeClass('bi-eye-slash').addClass('bi-eye');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

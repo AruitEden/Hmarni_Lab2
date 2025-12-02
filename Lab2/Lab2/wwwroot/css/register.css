@@ -1,0 +1,128 @@
+﻿/* --- wwwroot/css/register.css --- */
+
+html, body {
+    height: 100%;
+}
+
+    /* 1. Загальний фон сторінки */
+    body.register-body {
+        background-color: #f0f2f5; /* Світло-сірий фон */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 40px 20px; /* Відступ, щоб форма не прилипала */
+    }
+
+/* 2. Зелений фон з тінню */
+.register-bg-card {
+    background-color: #88B0A4; /* Ваш зелений колір */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    /* ▼▼▼ Форма реєстрації трохи ширша за логін ▼▼▼ */
+    max-width: 650px;
+    width: 100%;
+}
+
+/* 3. Біла секція (форма) */
+.register-form-section {
+    background-color: #ffffff;
+    padding: 40px 50px;
+    border-radius: 8px;
+}
+
+    /* 4. Стилізація заголовка "Реєстрація" */
+    .register-form-section h2 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+/* 5. Стилізація полів вводу */
+.form-floating > .form-control {
+    height: 50px;
+}
+
+.form-floating > label {
+    color: #999;
+}
+
+/* 6. Стилізація кнопки "Зареєструватися" */
+.btn-register-submit {
+    background-color: #96C0B7; /* Зелений */
+    border-color: #96C0B7;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+    .btn-register-submit:hover {
+        background-color: #85aA9F;
+        border-color: #85aA9F;
+    }
+
+/* 7. Стилі для посилання "Увійти" */
+.login-link-section {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+    .login-link-section a {
+        color: #88B0A4; /* Зелений */
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .login-link-section a:hover {
+            text-decoration: underline;
+        }
+
+/* 8. Позиціонування кнопки "око" */
+.form-floating {
+    position: relative;
+}
+
+.toggle-password-button {
+    background: none;
+    border: none;
+    padding: 0;
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 10;
+    color: #6c757d;
+}
+
+/* 9. ▼▼▼ СТИЛІ ДЛЯ СПИСКУ ПРАВИЛ ПАРОЛЯ ▼▼▼ */
+.validation-rules {
+    font-size: 0.9em;
+    padding-left: 10px;
+    margin-top: -10px; /* Ближче до поля пароля */
+}
+
+.rule-invalid {
+    color: #dc3545; /* Червоний */
+}
+
+    .rule-invalid::before {
+        content: '❌ ';
+        margin-right: 5px;
+    }
+
+.rule-valid {
+    color: #198754; /* Зелений */
+}
+
+    .rule-valid::before {
+        content: '✅ ';
+        margin-right: 5px;
+    }

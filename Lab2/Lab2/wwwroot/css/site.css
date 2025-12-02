@@ -1,0 +1,79 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+
+/**/
+.validation-rules {
+    font-size: 0.9em;
+    padding-left: 10px;
+}
+
+.rule-invalid {
+    color: #dc3545; /* Червоний (Bootstrap 'danger') */
+}
+
+    .rule-invalid::before {
+        content: '❌ '; /* Хрестик */
+        margin-right: 5px;
+    }
+
+.rule-valid {
+    color: #198754; /* Зелений (Bootstrap 'success') */
+}
+
+    .rule-valid::before {
+        content: '✅ '; /* Галочка */
+        margin-right: 5px;
+    }
+
+
+/* Стилі для нашої кнопки-іконки */
+.toggle-password-button {
+    /* Скидання стилів кнопки */
+    background: none;
+    border: none;
+    padding: 0;
+    /* Позиціонування (як і раніше) */
+    position: absolute;
+    right: 15px;
+    transform: translateY(-175%) translateX(200%);
+    cursor: pointer;
+    z-index: 10;
+    color: #6c757d;
+}
+
+    /* Додамо ефект при фокусі для доступності */
+    .toggle-password-button:focus {
+        outline: none; /* Прибираємо стандартний контур */
+        color: #000; /* Робимо іконку темнішою при фокусі */
+    }

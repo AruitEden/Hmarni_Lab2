@@ -1,0 +1,104 @@
+﻿/* --- wwwroot/css/login.css --- */
+
+html, body {
+    height: 100%; /* Потрібно для центрування по вертикалі */
+}
+
+    /* 1. Загальний фон сторінки */
+    body.login-body {
+        background-color: #f0f2f5; /* Світло-сірий фон */
+        display: flex;
+        align-items: center; /* Центрування по вертикалі */
+        justify-content: center; /* Центрування по горизонталі */
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px; /* Відступ, щоб тінь було видно на малих екранах */
+    }
+
+/* 2. Зелений фон (ЗАМІСТЬ .login-container) */
+.login-bg-card {
+    background-color: #588E78; /* Ваш зелений колір */
+    padding: 30px; /* Це робить його "більшим" за білу форму */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Тінь */
+    /* ▼▼▼ ЗМІНА ТУТ: Форма стала ширшою ▼▼▼ */
+    max-width: 600px;
+    width: 100%;
+}
+
+/* 3. Біла секція (форма) */
+.login-form-section {
+    background-color: #ffffff;
+    /* ▼▼▼ ЗМІНА ТУТ: Збільшені відступи ▼▼▼ */
+    padding: 50px 60px;
+    border-radius: 8px; /* Внутрішнє заокруглення */
+}
+
+    /* 4. Стилізація заголовка "Вхід" */
+    .login-form-section h2 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center; /* Центруємо заголовок */
+    }
+
+/* 5. Стилізація полів вводу */
+.form-floating > .form-control {
+    height: 50px;
+}
+
+.form-floating > label {
+    color: #999;
+}
+
+/* 6. Стилізація кнопки "Увійти" */
+.btn-login {
+    background-color: #96C0B7; /* Зелений з вашого зображення */
+    border-color: #96C0B7;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+    .btn-login:hover {
+        background-color: #85aA9F;
+        border-color: #85aA9F;
+    }
+
+/* 7. Стилі для посилання реєстрації */
+.register-link-section {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+    .register-link-section a {
+        color: #88B0A4; /* Колір зеленого фону */
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .register-link-section a:hover {
+            text-decoration: underline;
+        }
+
+/* 8. Позиціонування кнопки "око" */
+.form-floating {
+    position: relative;
+}
+
+.toggle-password-button {
+    background: none;
+    border: none;
+    padding: 0;
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 10;
+    color: #6c757d;
+}

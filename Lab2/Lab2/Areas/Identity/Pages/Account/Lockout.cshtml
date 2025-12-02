@@ -1,0 +1,71 @@
+﻿@page
+@model LockoutModel
+@{
+    ViewData["Title"] = "Акаунт заблоковано"; 
+    Layout = null; 
+}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        
+        body {
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0;
+            background-color: #f8f9fa; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .lockout-container {
+            text-align: center; 
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            background-color: #fff; 
+            max-width: 1000px; 
+            width: 90%; 
+        }
+
+        .lockout-title {
+            font-size: 3.5em; 
+            font-weight: bold;
+            color: #dc3545; 
+            margin-bottom: 20px;
+        }
+
+        .lockout-message {
+            font-size: 1.5em; 
+            color: #6c757d; 
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            font-size: 1.1em;
+            color: #007bff; 
+            text-decoration: none;
+        }
+
+            .back-link:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <div class="lockout-container">
+        <h1 class="lockout-title">@ViewData["Title"]</h1>
+        <p class="lockout-message">Цей обліковий запис заблоковано, спробуйте ще раз пізніше.</p>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

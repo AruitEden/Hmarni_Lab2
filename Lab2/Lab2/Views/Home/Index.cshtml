@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+    Layout = null; // Прибираємо стандартний layout (navbar, footer)
+}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="~/css/main.css" />
+</head>
+<body>
+
+    <nav class="side-menu" id="sideMenu">
+
+        <div class="user-info">
+            <a href="~/Identity/Account/AccountInfo" class="user-name-link">
+                @ViewBag.UserName
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Головна</a></li>
+            <li><a href="#">Рахунки</a></li>
+            <li><a href="#">Категорії</a></li>
+            <li><a href="#">Графіки</a></li>
+        </ul>
+
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Account/Login", new { area = "Identity" })" method="post">
+            <button type="submit" class="btn-logout">Вийти</button>
+        </form>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="page-container" id="pageContainer">
+
+        <header class="main-header">
+            <button class="icon-btn menu-btn" id="menuBtn"><i class="bi bi-list"></i></button>
+            <div class="header-title">
+                <small>Загальні кошти <i class="bi bi-caret-down-fill"></i></small>
+                <span>0 ₴</span>
+            </div>
+            <button class="icon-btn history-btn"><i class="bi bi-clock-history"></i></button>
+
+            <nav class="header-tabs">
+                <a href="#" class="active">ВИТРАТИ</a>
+                <a href="#">ДОХОДИ</a>
+            </nav>
+        </header>
+
+        <main class="content-area">
+            <div class="donut-chart-container">
+                <div class="donut-chart">
+                    <div class="chart-center-hole">
+                        <div class="chart-inner-dashed">
+                            <span class="chart-value">0 ₴</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <a href="#" class="fab">+</a>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+         $(document).ready(function () {
+            function openMenu() {
+                $('body').addClass('menu-open');
+            }
+            function closeMenu() {
+                $('body').removeClass('menu-open');
+            }
+            $('#menuBtn').on('click', function (e) {
+                e.stopPropagation();
+                openMenu();
+            });
+            $('#menuOverlay').on('click', function () {
+                closeMenu();
+            });
+            $('#pageContainer').on('click', function () {
+                if ($('body').hasClass('menu-open')) {
+                    closeMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
